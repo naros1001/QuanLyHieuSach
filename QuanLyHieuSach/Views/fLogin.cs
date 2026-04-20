@@ -1,68 +1,61 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Data.SqlClient;
-using QuanLyHieuSach.Database;
+using QuanLyHieuSach.Database; // Khai báo để dùng DBConnection
 
 namespace QuanLyHieuSach.Views
 {
     public partial class fLogin : Form
     {
-        // Tạo một biến public để lưu Quyền, lát nữa Program.cs sẽ lấy biến này truyền cho fMain
-        public int VaiTro { get; private set; }
+        // Khai báo thuộc tính để Program.cs có thể lấy giá trị sau khi form đóng
+        public int VaiTro { get; set; }
 
         public fLogin()
         {
             InitializeComponent();
         }
 
-        private void btnDangNhap_Click(object sender, EventArgs e)
+        private void btnLogin_Click(object sender, EventArgs e)
         {
-            string user = txtTenDangNhap.Text.Trim();
-            string pass = txtMatKhau.Text.Trim();
+            string user = txtUser.Text.Trim();
+            string pass = txtPass.Text.Trim();
 
-            // 1. Kiểm tra rỗng
             if (string.IsNullOrEmpty(user) || string.IsNullOrEmpty(pass))
             {
-                MessageBox.Show("Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Vui lòng nhập đầy đủ tài khoản và mật khẩu!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            // 2. Truy vấn vào Database kiểm tra tài khoản
-            string sql = "SELECT VaiTro FROM TaiKhoan WHERE TenDangNhap = @user AND MatKhau = @pass";
-            SqlParameter[] pa = {
+            // ĐÃ SỬA: Đổi bảng 'Users' thành 'TaiKhoan'
+            // ĐÃ THÊM: Điều kiện 'TrangThai = 1' để chỉ cho phép tài khoản đang hoạt động đăng nhập
+            string sql = "SELECT VaiTro FROM TaiKhoan WHERE TenDangNhap = @user AND MatKhau = @pass AND TrangThai = 1";
+            SqlParameter[] p = {
                 new SqlParameter("@user", user),
                 new SqlParameter("@pass", pass)
             };
 
-            // Dùng class DBConnection tĩnh để lấy dữ liệu
-            DataTable dt = DBConnection.GetDataTable(sql, pa);
+            DataTable dt = DBConnection.GetDataTable(sql, p);
 
-            // 3. Xử lý kết quả
             if (dt.Rows.Count > 0)
             {
-                // Đăng nhập thành công -> Lấy vai trò (1 là Admin, 0 là Nhân viên)
-                VaiTro = Convert.ToInt32(dt.Rows[0]["VaiTro"]);
+                // 1. Lưu lại quyền hạn vào biến public
+                this.VaiTro = Convert.ToInt32(dt.Rows[0]["VaiTro"]);
 
-                // Gửi tín hiệu OK ra hệ thống và đóng form đăng nhập lại
+                // 2. Gán DialogResult là OK để Program.cs biết là đã đăng nhập đúng
                 this.DialogResult = DialogResult.OK;
+
+                // 3. Đóng form đăng nhập lại (Lúc này Program.cs sẽ tự chạy tiếp sang fMain)
                 this.Close();
             }
             else
             {
-                // Đăng nhập thất bại
-                MessageBox.Show("Tên đăng nhập hoặc mật khẩu không chính xác!", "Lỗi đăng nhập", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                // ĐÃ SỬA: Cập nhật câu thông báo chi tiết hơn
+                MessageBox.Show("Tên đăng nhập, mật khẩu không chính xác hoặc tài khoản đã bị khóa!", "Đăng nhập thất bại", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        // Tùy chọn: Nút Thoát trên màn hình đăng nhập
-        private void btnThoat_Click(object sender, EventArgs e)
+        private void btnExit_Click(object sender, EventArgs e)
         {
             Application.Exit();
         }

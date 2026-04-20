@@ -75,8 +75,8 @@ namespace QuanLyHieuSach.Views
 
         private void menuQLNguoiDung_Click(object sender, EventArgs e)
         {
-            // Khi Nguyễn Quý Dương hoặc các bạn khác làm xong fTaiKhoan thì bỏ dấu // ở dưới
-            // OpenChildForm(new fTaiKhoan());
+            fUser f = new fUser();
+            OpenChildForm(f);
         }
 
         private void menuQLSach_Click(object sender, EventArgs e)
