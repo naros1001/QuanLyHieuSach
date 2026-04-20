@@ -10,7 +10,7 @@ namespace QuanLyHieuSach.Database
 {
     public class DBConnection
     {
-        private static readonly string strcon = @"Data Source=.;Initial Catalog=QuanLyHieuSach;Integrated Security=True";
+        private static readonly string strcon = @"Data Source=localhost\SQLEXPRESS01;Initial Catalog=QuanLyHieuSach;Integrated Security=True";
 
         public static SqlConnection GetDBConnection()
         {
@@ -23,6 +23,7 @@ namespace QuanLyHieuSach.Database
             {
                 conn.Open();
                 if (pa != null) cmd.Parameters.AddRange(pa);
+                
                 return cmd.ExecuteNonQuery();
             }
         }
