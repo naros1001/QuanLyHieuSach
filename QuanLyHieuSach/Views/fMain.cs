@@ -81,7 +81,9 @@ namespace QuanLyHieuSach.Views
 
         private void menuQLSach_Click(object sender, EventArgs e)
         {
-            // OpenChildForm(new fSach());
+            fSach formSach = new fSach();
+            formSach.MdiParent = this;
+            formSach.Show();
         }
 
         private void menuQLNhapHang_Click(object sender, EventArgs e)

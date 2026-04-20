@@ -61,6 +61,12 @@
     <Compile Include="Views\fMain.Designer.cs">
       <DependentUpon>fMain.cs</DependentUpon>
     </Compile>
+    <Compile Include="Views\fSach.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\fSach.Designer.cs">
+      <DependentUpon>fSach.cs</DependentUpon>
+    </Compile>
     <Compile Include="Views\fUser.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -81,6 +87,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Views\fMain.resx">
       <DependentUpon>fMain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\fSach.resx">
+      <DependentUpon>fSach.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Views\fUser.resx">
       <DependentUpon>fUser.cs</DependentUpon>
