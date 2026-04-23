@@ -35,6 +35,7 @@
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -46,7 +47,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Controllers\ThongKeController.cs" />
     <Compile Include="Database\DBConnection.cs" />
+    <Compile Include="Models\ThongKeModel.cs" />
     <Compile Include="Views\fLogin.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -60,6 +63,30 @@
     </Compile>
     <Compile Include="Views\fMain.Designer.cs">
       <DependentUpon>fMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\fReportDoanhThu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\fReportDoanhThu.Designer.cs">
+      <DependentUpon>fReportDoanhThu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\fReportLichSuNhapHang.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\fReportLichSuNhapHang.Designer.cs">
+      <DependentUpon>fReportLichSuNhapHang.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\fReportTonKho.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\fReportTonKho.Designer.cs">
+      <DependentUpon>fReportTonKho.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\fReportTopSach.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\fReportTopSach.Designer.cs">
+      <DependentUpon>fReportTopSach.cs</DependentUpon>
     </Compile>
     <Compile Include="Views\fUser.cs">
       <SubType>Form</SubType>
@@ -82,6 +109,9 @@
     <EmbeddedResource Include="Views\fMain.resx">
       <DependentUpon>fMain.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Views\fReportLichSuNhapHang.resx">
+      <DependentUpon>fReportLichSuNhapHang.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Views\fUser.resx">
       <DependentUpon>fUser.cs</DependentUpon>
     </EmbeddedResource>
@@ -98,9 +128,6 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Controllers\" />
-    <Folder Include="Models\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
